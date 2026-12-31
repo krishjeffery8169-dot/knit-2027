@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' data:; media-src 'self' data: blob:; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="description" content="小马送走旧年，小羊牵来 2027。拉一下红绳，收下这份新年祝福。">
-<meta property="og:title" content="把春天剪给你 · 2027">
+<meta property="og:title" content="一纸春光，岁岁欢喜 · 2027">
 <meta property="og:description" content="给你留了一只小羊，拉一下红绳，它就会来拜年。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://krishjeffery8169-dot.github.io/knit-2027/paper/blessing.jpg">
@@ -2337,7 +2337,7 @@ var qrcode = function() {
 }));
 
 </script>
-<title>把春天剪给你 · 2027</title>
+<title>一纸春光，岁岁欢喜 · 2027</title>
 <style>
 :root{
   color-scheme: light;
@@ -2456,10 +2456,11 @@ svg{display:block;flex:none}
 .blessed #spring-seal{animation:seal-in 1.31s cubic-bezier(.22,.62,.29,1)}
 @keyframes seal-in{0%{transform:rotate(0)}48%{transform:rotate(16deg) scale(1.08)}75%{transform:rotate(-7deg)}}
 h1{
-  font:normal 2.5em/1.23 var(--hand);margin:0;
-  letter-spacing:.056em;text-indent:.056em;color:#b4180d;white-space:nowrap;
+  font:normal 1.98em/1.55 var(--hand);margin:0;
+  letter-spacing:.029em;text-indent:.029em;color:#b4180d;white-space:nowrap;
   text-shadow:0 .024em .01em #6a26061c
 }
+h1 .pause{display:inline-block;width:.52em;line-height:1;text-indent:0;letter-spacing:0;text-align:left;font-family:var(--song)}
 .rule{display:flex;align-items:center;justify-content:center;gap:.24em;height:.54em;margin:.63em 0 .77em;color:#bc6c25}
 .rule:before,.rule:after{content:'';width:3.83em;height:1px;background:linear-gradient(90deg,transparent,#be6c20)}
 .rule:after{transform:rotate(180deg)}
@@ -2475,13 +2476,13 @@ h1{
 .letter #from{font-size:1.02em;color:var(--scarlet);font-weight:bold;letter-spacing:.106em}
 .book:not(.custom) #from{font:400 1.25em/1.31 var(--hand);letter-spacing:.16em;text-indent:.16em}
 .book.dense .tangle{width:7em;margin-bottom:.24em}
-.book.dense h1{font-size:2.03em}
+.book.dense h1{font-size:1.79em;line-height:1.4}
 .book.dense .rule{margin:.35em auto .43em}
 .book.dense .letter{font-size:.92em;line-height:1.49}
 .book.dense #message{margin:.33em auto}
 .note.tight .tangle{width:5.7em;margin-bottom:.15em}
 .note.tight .rule{display:none}
-.note.tight h1{font-size:1.86em;margin:0 auto .27em}
+.note.tight h1{font-size:1.65em;line-height:1.39;margin:0 auto .3em}
 .note.tight .letter{line-height:1.38}
 .note.tight #message{margin:.32em auto}
 .note.compact .tangle{display:none}
@@ -2513,7 +2514,7 @@ h1{
     background:linear-gradient(#951e07,#ffd371,#a46119)}
   .note{margin:0 0 calc(4vh + var(--bottom));width:89%;font-size:var(--copy,min(5.2vw,2.34vh))}
   .tangle,.book.dense .tangle{width:6.25em;margin-bottom:.12em}
-  .book h1,.book.dense h1{font-size:1.94em;margin:0 auto .24em}
+  .book h1,.book.dense h1{font-size:1.62em;line-height:1.47;margin:0 auto .29em}
   .rule{display:none}
   .letter{line-height:1.5}
   .letter #message,.book.dense #message{margin:.3em auto .36em}
@@ -2749,7 +2750,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="176" y="76" text-anchor="middle" fill="#ffebbc">春</text>
         </g>
       </svg>
-      <h1>把春天剪给你</h1>
+      <h1>一纸春光<span class="pause">，</span>岁岁欢喜</h1>
       <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
       <div id="letter" class="letter" aria-live="polite">
         <p id="to"></p><p id="message"></p><p id="from"></p>
@@ -2782,7 +2783,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <p role="status" id="tip">正在准备分享图…</p>
   <input type="text" id="manual" readonly aria-label="可复制的贺卡网址" hidden>
   <div class="row">
-    <a id="print" download="把春天剪给你.png" hidden>保存图片</a>
+    <a id="print" download="一纸春光，岁岁欢喜.png" hidden>保存图片</a>
     <button type="button" id="copy" class="accept">复制链接</button>
   </div>
 </dialog>
@@ -4072,8 +4073,14 @@ document.addEventListener("DOMContentLoaded",()=>{
       ctx.fillStyle=tone;ctx.font=font;ctx.fillText(s,x,y,width);
     };
     const personal=custom();
-    const title=personal&&greeting.to?greeting.to:'把春天剪给你';
-    put(title,330,1540,(personal?'bold 51px '+face:'64px '+hand),'#aa2631',545);
+    const title=personal&&greeting.to?greeting.to:'一纸春光，岁岁欢喜';
+    if(personal&&greeting.to)put(title,330,1540,'bold 51px '+face,'#aa2631',545);
+    else{
+      const [first,second]=title.split('，');
+      put(first,199,1540,'59px '+hand,'#aa2631',244);
+      put('，',344,1540,'55px '+face,'#aa2631',55);
+      put(second,461,1540,'59px '+hand,'#aa2631',244);
+    }
     const rows=[];
     ctx.font='40px '+face;
     for(const line of greeting.message.split('\n')){
